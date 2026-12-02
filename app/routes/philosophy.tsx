@@ -231,6 +231,25 @@ const Philosophy = () => {
           </dl>
         </section>
 
+        <section className="space-y-4">
+          <h2 className="text-xl">Cultivation</h2>
+          <p>
+            Water brings life to a garden, but its value depends on where it
+            is directed. Buckets of work help direct human and artificial
+            intelligence toward meaningful outcomes.
+          </p>
+          <p>
+            Each bucket is cultivated through cycles of planning, execution,
+            verification, reflection, and learning. AI can accelerate
+            cultivation; human intention, evidence, and governance determine
+            its direction.
+          </p>
+          <p>
+            The objective is not to produce more work, but to grow something
+            worth sustaining.
+          </p>
+        </section>
+
         <div className="flex items-center justify-center border-t border-gray-200 pt-8">
           <img
             alt="Micrantha wordmark"
