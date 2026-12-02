@@ -212,6 +212,15 @@ const Philosophy = () => {
               <dd>The flow of resources around a solution.</dd>
             </div>
             <div>
+              <dt className="font-bold">Bucket of work</dt>
+              <dd>
+                A high-level body of work, comparable to an Agile epic, that
+                gathers related stories and tasks around a meaningful outcome.
+                Like a bucket carrying water to a garden, it organizes the
+                effort and resources that help a project grow.
+              </dd>
+            </div>
+            <div>
               <dt className="font-bold">Sunlight</dt>
               <dd>The viability and visibility of a solution.</dd>
             </div>
