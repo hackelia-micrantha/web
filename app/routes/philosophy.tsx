@@ -212,6 +212,15 @@ const Philosophy = () => {
               <dd>The flow of resources around a solution.</dd>
             </div>
             <div>
+              <dt className="font-bold">Bucket of work</dt>
+              <dd>
+                A high-level body of work, comparable to an Agile epic, that
+                gathers related stories and tasks around a meaningful outcome.
+                Like a bucket carrying water to a garden, it organizes the
+                effort and resources that help a project grow.
+              </dd>
+            </div>
+            <div>
               <dt className="font-bold">Sunlight</dt>
               <dd>The viability and visibility of a solution.</dd>
             </div>
@@ -220,6 +229,25 @@ const Philosophy = () => {
               <dd>A collection of soil, seeds, and flowers.</dd>
             </div>
           </dl>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-xl">Cultivation</h2>
+          <p>
+            Water brings life to a garden, but its value depends on where it is
+            directed. Buckets of work help direct human and artificial
+            intelligence toward meaningful outcomes.
+          </p>
+          <p>
+            Each bucket is cultivated through cycles of planning, execution,
+            verification, reflection, and learning. AI can accelerate
+            cultivation; human intention, evidence, and governance determine its
+            direction.
+          </p>
+          <p>
+            The objective is not to produce more work, but to grow something
+            worth sustaining.
+          </p>
         </section>
 
         <div className="flex items-center justify-center border-t border-gray-200 pt-8">
