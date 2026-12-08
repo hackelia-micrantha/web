@@ -52,6 +52,9 @@ test("falls back to article-only rotation when no eligible series exist", () => 
 })
 
 test("returns no feature without published articles, even for draft-only series", () => {
-  assert.equal(selectBlogFeature([posts[2]], groups, new Date("2026-01-05")), null)
+  assert.equal(
+    selectBlogFeature([posts[2]], groups, new Date("2026-01-05")),
+    null,
+  )
   assert.equal(selectBlogFeature([], [], new Date("2026-01-05")), null)
 })
