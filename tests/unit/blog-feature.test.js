@@ -61,7 +61,7 @@ test("returns no feature without published articles, even for draft-only series"
   assert.equal(selectBlogFeature([], [], new Date("2026-01-05")), null)
 })
 
-test("published catalog titles can recur as featured articles in later cycles", () => {
+test("catalog titles recur as featured articles in later cycles", () => {
   const catalog = filterPublishedBlogPosts(blogPosts)
   const slug = "governance-native-engineering"
   const series = [
@@ -81,7 +81,11 @@ test("published catalog titles can recur as featured articles in later cycles", 
     assert.notEqual(index, -1)
     // Two complete article cycles: January 4 and 18, 2027 with this catalog.
     // Derive the dates so future catalog growth does not invalidate the test.
-    const date = new Date(Date.UTC(2026, 0, 5 + 14 * (2 * catalog.length + index)))
-    assert.equal(selectBlogFeature(catalog, series, date)?.href, `/blog/${article}`)
+    const offsetDays = 14 * (2 * catalog.length + index)
+    const date = new Date(Date.UTC(2026, 0, 5 + offsetDays))
+    assert.equal(
+      selectBlogFeature(catalog, series, date)?.href,
+      `/blog/${article}`,
+    )
   }
 })
