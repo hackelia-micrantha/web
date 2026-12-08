@@ -20,7 +20,9 @@ export function selectBlogFeature(posts, seriesGroups, now) {
     href: `/blog/${post.slug}`,
   }))
   const series = seriesGroups
-    .filter((group) => group.posts.some((post) => publishedSlugs.has(post.slug)))
+    .filter((group) =>
+      group.posts.some((post) => publishedSlugs.has(post.slug)),
+    )
     .map((group) => ({
       kind: "series",
       title: group.title,
