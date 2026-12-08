@@ -2,6 +2,8 @@ import assert from "node:assert/strict"
 import test from "node:test"
 
 import { selectBlogFeature } from "../../app/content/blog-feature.js"
+import { filterPublishedBlogPosts } from "../../app/content/blog-publication.js"
+import { blogPosts } from "../../app/content/blog.generated.ts"
 
 const posts = [
   { slug: "a", status: "published", title: "A", description: "First" },
@@ -57,4 +59,29 @@ test("returns no feature without published articles, even for draft-only series"
     null,
   )
   assert.equal(selectBlogFeature([], [], new Date("2026-01-05")), null)
+})
+
+test("published catalog titles can recur as featured articles in later cycles", () => {
+  const catalog = filterPublishedBlogPosts(blogPosts)
+  const slug = "governance-native-engineering"
+  const series = [
+    {
+      slug,
+      title: "The Assurance Stack",
+      description: "Governance notes",
+      posts: catalog.filter((post) => post.series?.slug === slug),
+    },
+  ]
+
+  for (const article of [
+    "intent-is-security-state",
+    "governance-native-engineering-control-plane",
+  ]) {
+    const index = catalog.findIndex((post) => post.slug === article)
+    assert.notEqual(index, -1)
+    // Two complete article cycles: January 4 and 18, 2027 with this catalog.
+    // Derive the dates so future catalog growth does not invalidate the test.
+    const date = new Date(Date.UTC(2026, 0, 5 + 14 * (2 * catalog.length + index)))
+    assert.equal(selectBlogFeature(catalog, series, date)?.href, `/blog/${article}`)
+  }
 })
