@@ -183,20 +183,26 @@ test("/blog exposes the architecture notes index", async ({ page }) => {
   await page.goto("/blog")
 
   await expect(page.getByRole("heading", { name: "Blog" })).toBeVisible()
+  const publishedNotes = page.getByRole("region", {
+    name: "All published notes",
+  })
   await expect(
-    page.locator("a", {
+    publishedNotes.locator("a", {
       has: page.getByRole("heading", {
         name: "The Missing Layer in Agentic Development: Precise Governance",
       }),
     }),
   ).toHaveAttribute("href", "/blog/governance-native-engineering-control-plane")
   await expect(
-    page.locator("a", {
+    publishedNotes.locator("a", {
       has: page.getByRole("heading", {
         name: "Intent Is Security State, Not Conversation History",
       }),
     }),
   ).toHaveAttribute("href", "/blog/intent-is-security-state")
+  await expect(
+    page.getByRole("region", { name: "Featured this week" }).getByRole("link"),
+  ).toHaveAttribute("href", /^\/blog\/(?:series\/)?[^/]+$/u)
   await expect(
     page
       .getByRole("heading", { name: "Editorial use" })
@@ -340,9 +346,14 @@ test("/blog series and reading paths remain server-rendered without JavaScript",
     await expect(
       page.getByRole("heading", { name: "Recommended reading paths" }),
     ).toBeVisible()
+    await expect(
+      page
+        .getByRole("region", { name: "Featured this week" })
+        .getByRole("link"),
+    ).toHaveAttribute("href", /^\/blog\/(?:series\/)?[^/]+$/u)
     await page
+      .locator('section[aria-labelledby="blog-series-heading"]')
       .getByRole("link", { name: /The Assurance Stack/ })
-      .first()
       .click()
     await expect(
       page.getByRole("heading", { name: "The Assurance Stack" }),

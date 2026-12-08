@@ -68,6 +68,25 @@ for (const [pathname, cacheClass] of [
   assertNoncePair(document.response, document.body)
 }
 
+const blogDocument = await read("/blog")
+assert.equal(blogDocument.response.status, 200)
+assertCacheControl(blogDocument.response, cacheControls.content)
+const featureSection = blogDocument.body.match(
+  /<section[^>]*aria-labelledby="blog-feature-heading"[^>]*>[\s\S]*?<\/section>/u,
+)?.[0]
+assert.ok(featureSection, "expected server-rendered featured editorial section")
+assert.match(featureSection, /Featured (article|series)/u)
+assert.match(featureSection, /href="\/blog\/(?:series\/)?[^"/]+"/u)
+
+const blogData = await read("/blog?_data=routes%2Fblog._index")
+assert.equal(blogData.response.status, 200)
+assertCacheControl(blogData.response, cacheControls.private)
+const { feature } = JSON.parse(blogData.body)
+assert.ok(feature, "expected a feature in the loader payload")
+assert.ok(["article", "series"].includes(feature.kind))
+assert.match(feature.href, /^\/blog\/(?:series\/)?[^/]+$/u)
+assert.equal((await read(feature.href)).response.status, 200)
+
 const firstHome = await read("/")
 const secondHome = await read("/")
 const firstNonce = assertNoncePair(firstHome.response, firstHome.body)
