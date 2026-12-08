@@ -1,7 +1,9 @@
 import type { MetaFunction } from "@remix-run/node"
-import { Link } from "@remix-run/react"
+import { json } from "@remix-run/node"
+import { Link, useLoaderData } from "@remix-run/react"
 import { Card, PageTitle } from "~/components"
 import { BLOG_DESCRIPTION, BLOG_TITLE, formatBlogDate } from "~/content/blog"
+import { selectBlogFeature } from "~/content/blog-feature.js"
 import { getBlogPostBySlug, getBlogPosts } from "~/content/blog-provider"
 import { getBlogSeriesGroups, getSeriesNavigation } from "~/content/blog-series"
 import { cardStyles } from "~/utils/card-styles"
@@ -48,6 +50,10 @@ const readingPaths = [
   }),
 }))
 
+export function loader() {
+  return json({ feature: selectBlogFeature(posts, seriesGroups, new Date()) })
+}
+
 export const meta: MetaFunction = () =>
   buildPageMeta({
     title: "Blog",
@@ -69,6 +75,8 @@ export const handle = {
 }
 
 export default function BlogIndexRoute() {
+  const { feature } = useLoaderData<typeof loader>()
+
   return (
     <div className="space-y-10">
       <PageTitle title="Blog" subtitle={BLOG_DESCRIPTION} />
@@ -93,6 +101,32 @@ export default function BlogIndexRoute() {
         </p>
       </section>
 
+      {feature ? (
+        <section className="space-y-4" aria-labelledby="blog-feature-heading">
+          <h2
+            id="blog-feature-heading"
+            className="text-2xl font-semibold tracking-tight text-slate-900"
+          >
+            Featured this week
+          </h2>
+          <Card
+            title={feature.title}
+            url={feature.href}
+            headingLevel={3}
+            className={cardStyles.neutral}
+          >
+            <>
+              <p className="meta-kicker mb-3">
+                {feature.kind === "series"
+                  ? "Featured series"
+                  : "Featured article"}
+              </p>
+              <p>{feature.description}</p>
+            </>
+          </Card>
+        </section>
+      ) : null}
+
       <section className="space-y-4" aria-labelledby="blog-series-heading">
         <div>
           <h2
@@ -102,7 +136,7 @@ export default function BlogIndexRoute() {
             Explore the series
           </h2>
           <p className="page-copy-sm mt-2">
-            Ordered architecture notes for two complementary audiences.
+            Ordered architecture notes for complementary audiences.
           </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
