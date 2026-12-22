@@ -9,7 +9,11 @@ test("site shell keeps bounded width and shared responsive gutters", () => {
   const navigation = read("app/components/navigation.tsx")
   const footer = read("app/components/footer.tsx")
 
-  assert.match(root, /max-w-6xl px-4 py-8 sm:px-6 lg:px-8/)
+  assert.match(
+    root,
+    /<Container\s+as="main"\s+maxWidth="wide"\s+gutter="page"\s+id="content"\s+tabIndex=\{-1\}/,
+  )
+  assert.match(root, /max-w-6xl py-8 sm:px-6 lg:px-8/)
   assert.match(navigation, /max-w-6xl items-center justify-between gap-4/)
   assert.match(navigation, /px-4 py-3[\s\S]*sm:px-6 lg:px-8/)
   assert.match(footer, /px-4 py-8[\s\S]*sm:px-6 lg:px-8/)
@@ -22,7 +26,11 @@ test("repeated content collections retain responsive grid behavior", () => {
   const home = read("app/routes/_index.tsx")
 
   assert.match(support, /grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3/)
-  assert.match(blog, /grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3/)
+  assert.match(
+    blog,
+    /<Grid\s+as="section"\s+aria-label="All published notes"\s+minItemWidth="23rem"\s+gap="md"/,
+  )
+  assert.match(blog, /md:grid-cols-2 xl:grid-cols-3/)
 
   assert.match(home, /grid grid-cols-1 gap-4 md:grid-cols-2/)
 })

@@ -1,3 +1,4 @@
+import { Grid } from "@micrantha/phyllotaxis"
 import type { MetaFunction } from "@remix-run/node"
 import { json } from "@remix-run/node"
 import { Link, useLoaderData } from "@remix-run/react"
@@ -188,9 +189,12 @@ export default function BlogIndexRoute() {
         </div>
       </section>
 
-      <section
+      <Grid
+        as="section"
         aria-label="All published notes"
-        className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+        minItemWidth="23rem"
+        gap="md"
+        className="md:grid-cols-2 xl:grid-cols-3"
       >
         {posts.map((post, index) => {
           const seriesNavigation = getSeriesNavigation(post)
@@ -240,7 +244,7 @@ export default function BlogIndexRoute() {
             </Card>
           )
         })}
-      </section>
+      </Grid>
 
       <section className="editorial-panel max-w-3xl space-y-4 bg-slate-50/80 px-6 py-6">
         <h2 className="text-[1.35rem] font-semibold tracking-[-0.02em] text-slate-900">

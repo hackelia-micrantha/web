@@ -1536,6 +1536,11 @@
   dependencies:
     "@chevrotain/types" "~11.1.2"
 
+"@micrantha/phyllotaxis@0.1.0-alpha.3":
+  version "0.1.0-alpha.3"
+  resolved "https://registry.npmjs.org/@micrantha/phyllotaxis/-/phyllotaxis-0.1.0-alpha.3.tgz#afddbf0b162a8756c8298f65e9e0508c407822d4"
+  integrity sha512-tEnUPBx4+eocV1cQZ2MKqFno/mPERBdVO6QEnjf7q+pF1bPcEDhlKSHwI1lB1vAJia21GTLcZuY/GuiPaOrW3w==
+
 "@napi-rs/wasm-runtime@^0.2.11":
   version "0.2.12"
   resolved "https://registry.yarnpkg.com/@napi-rs/wasm-runtime/-/wasm-runtime-0.2.12.tgz#3e78a8b96e6c33a6c517e1894efbd5385a7cb6f2"

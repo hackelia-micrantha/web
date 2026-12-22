@@ -2,6 +2,7 @@
  * @type {import('@remix-run/dev').AppConfig}
  */
 export default {
+  serverDependenciesToBundle: ["@micrantha/phyllotaxis"],
   ignoredRouteFiles: [".*"],
   future: {
     v3_fetcherPersist: true,

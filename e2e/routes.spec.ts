@@ -179,6 +179,41 @@ test("/security exposes the reporting path", async ({ page }) => {
   await expect(page.getByText("Bug Bounty", { exact: true })).toBeVisible()
 })
 
+test("/blog preserves shell gutters and collection breakpoints", async ({
+  page,
+}) => {
+  await page.goto("/blog")
+  const shell = page.locator("main#content")
+  const notes = shell.getByRole("region", { name: "All published notes" })
+  await expect(notes).toBeVisible()
+
+  for (const [width, gutter, columns] of [
+    [320, 16, 1],
+    [639, 16, 1],
+    [640, 24, 1],
+    [767, 24, 1],
+    [768, 24, 2],
+    [1024, 32, 2],
+    [1279, 32, 2],
+    [1280, 32, 3],
+  ]) {
+    await page.setViewportSize({ width, height: 900 })
+    await expect(shell).toHaveCSS("padding-left", `${gutter}px`)
+    await expect(shell).toHaveCSS("padding-right", `${gutter}px`)
+    await expect(shell).toHaveCSS("max-width", "1152px")
+    await expect(notes).toHaveCSS("display", "grid")
+    await expect(notes).toHaveCSS("gap", "16px")
+    const tracks = await notes.evaluate(
+      (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
+    )
+    expect(tracks).toBe(columns)
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    )
+    expect(overflow).toBeLessThanOrEqual(1)
+  }
+})
+
 test("/blog exposes the architecture notes index", async ({ page }) => {
   await page.goto("/blog")
 

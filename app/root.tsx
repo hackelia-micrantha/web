@@ -1,3 +1,4 @@
+import { Container } from "@micrantha/phyllotaxis"
 import type {
   HeadersFunction,
   LinksFunction,
@@ -143,13 +144,16 @@ export default function App() {
           Skip to content
         </a>
         <Navigation />
-        <main
+        <Container
+          as="main"
+          maxWidth="wide"
+          gutter="page"
           id="content"
           tabIndex={-1}
-          className="body mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8"
+          className="body max-w-6xl py-8 sm:px-6 lg:px-8"
         >
           <Outlet />
-        </main>
+        </Container>
         <Footer />
         <script nonce={state?.nonce} src="/navigation.js" defer />
         <ScrollRestoration nonce={state?.nonce} />
