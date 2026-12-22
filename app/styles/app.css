@@ -1,6 +1,10 @@
 @import "tailwindcss";
+@import "@micrantha/phyllotaxis/chroma.css" layer(components);
+@import "@micrantha/phyllotaxis/venation.css" layer(components);
 
 :root {
+  /* Keep native controls on the site's existing light surface until #170. */
+  color-scheme: light;
   --brand-ink: #1f2a2a;
   --brand-dark: #253334;
   --brand-leaf: #2f6b55;
