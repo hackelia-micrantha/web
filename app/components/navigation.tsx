@@ -63,11 +63,11 @@ export const Navigation = () => {
       aria-label="Primary"
       className="relative z-50 border-b border-gray-200 bg-white/90 px-4 py-3 backdrop-blur-sm sm:px-6 lg:px-8"
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4">
         <Link
           to="/"
           aria-current={location.pathname === "/" ? "page" : undefined}
-          className="flex shrink-0 items-center gap-3"
+          className="flex max-w-full min-w-0 shrink-0 items-center gap-3 wrap-anywhere"
         >
           <img
             src="/img/logo.png"
@@ -151,7 +151,10 @@ export const Navigation = () => {
           </ExternalLink>
         </div>
 
-        <details data-mobile-navigation className="group relative md:hidden">
+        <details
+          data-mobile-navigation
+          className="group relative ml-auto wrap-anywhere md:hidden"
+        >
           <summary
             aria-controls={MOBILE_NAVIGATION_ID}
             className="flex h-11 w-11 list-none items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-50 [&::-webkit-details-marker]:hidden"
