@@ -95,7 +95,7 @@ export const handle = {
 export default function Index() {
   return (
     <div className="space-y-12">
-      <section className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(250,248,242,0.96),rgba(236,243,238,0.94)_52%,rgba(226,235,244,0.94))] px-6 py-10 shadow-[0_24px_60px_rgba(31,42,42,0.10)] backdrop-blur-sm md:px-10 md:py-12">
+      <section className="relative overflow-hidden rounded-[2rem] border border-white/70 home-hero px-6 py-10 shadow-[0_24px_60px_rgba(31,42,42,0.10)] backdrop-blur-sm md:px-10 md:py-12">
         <div className="relative flex flex-col items-start justify-center gap-8 md:flex-row md:items-center">
           <div className="flex w-full justify-center md:w-auto md:shrink-0">
             <div className="rounded-[2rem] border border-slate-200 bg-[linear-gradient(180deg,rgba(219,234,247,0.85),rgba(255,255,255,0.96))] p-5 shadow-[0_18px_40px_rgba(31,42,42,0.10)]">
