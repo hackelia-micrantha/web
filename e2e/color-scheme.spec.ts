@@ -123,3 +123,67 @@ test("invalid storage falls back to System with visible keyboard focus in forced
   await expect(control).toHaveCSS("opacity", "1")
   await expect(control).toHaveCSS("outline-style", "solid")
 })
+
+test("hydrated diagrams and the carbon badge retain contrast in dark mode", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.goto("/blog/governance-native-engineering-control-plane")
+  const diagram = page.locator("[data-mermaid-rendered]").first()
+  const label = diagram.locator(".nodeLabel p").first()
+  await expect(label).toBeVisible({ timeout: 15000 })
+  await expect(diagram).toHaveCSS("color-scheme", "light")
+  const ink = await label.evaluate((el) => getComputedStyle(el).color)
+  await page.emulateMedia({ colorScheme: "light" })
+  await expect(label).toHaveCSS("color", ink)
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.goto("/philosophy")
+  await expect(
+    page.getByRole("link", { name: "Website Carbon", exact: true }),
+  ).toBeVisible()
+  const { violations } = await new AxeBuilder({ page })
+    .include(".carbonbadge")
+    .analyze()
+  expect(violations).toEqual([])
+})
+
+test("keyboard scheme selection stays inside the navigation at enlarged text", async ({
+  page,
+}) => {
+  await page.goto("/research")
+  const control = page.getByRole("combobox", { name: "Color scheme" })
+  await page.keyboard.press("Tab")
+  for (const width of [320, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const size of ["100%", "200%"]) {
+      await page.evaluate((value) => {
+        document.documentElement.style.fontSize = value
+      }, size)
+      await control.focus()
+      const fits = await control.evaluate((element) => {
+        const rect = element.getBoundingClientRect()
+        return (
+          rect.left >= 0 &&
+          rect.right <= innerWidth &&
+          document.documentElement.scrollWidth <= innerWidth &&
+          [
+            ...document.querySelectorAll(
+              'nav[aria-label="Primary"] a, nav[aria-label="Primary"] summary',
+            ),
+          ].every((link) => {
+            if (link.matches("details:not([open]) a")) return true
+            const box = link.getBoundingClientRect()
+            return (
+              !box.width ||
+              box.right <= rect.left ||
+              box.left >= rect.right ||
+              box.bottom <= rect.top ||
+              box.top >= rect.bottom
+            )
+          })
+        )
+      })
+      expect(fits, width + "px at " + size).toBe(true)
+    }
+  }
+})

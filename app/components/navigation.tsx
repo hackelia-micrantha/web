@@ -81,7 +81,7 @@ export const Navigation = () => {
           </span>
         </Link>
 
-        <div className="ml-auto hidden items-center gap-1 text-sm md:flex">
+        <div className="ml-auto hidden max-w-full flex-wrap items-center justify-end gap-1 text-sm md:flex">
           {navSections.map((section) => {
             if ("links" in section) {
               const active = section.links.some((link) => isActive(link.to))

@@ -27,8 +27,17 @@
   cursor: pointer;
 }
 
+.scheme-picker:has(select:focus-visible) {
+  width: auto;
+  max-width: 100%;
+}
+
+.scheme-picker:has(select:focus-visible) svg {
+  display: none;
+}
+
 .scheme-picker select:focus-visible {
-  inset: 0 0 auto auto;
+  position: static;
   width: auto;
   max-width: calc(100vw - 2rem);
   background: var(--phyllotaxis-color-surface);
@@ -223,12 +232,12 @@ body {
   top: 1rem;
 }
 
-a:not(.button) {
+a:not(.button):where(:not(.carbonbadge a)) {
   color: light-dark(var(--brand-dark), var(--phyllotaxis-color-text));
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.14em;
 }
-a:not(.button):hover {
+a:not(.button):where(:not(.carbonbadge a)):hover {
   color: light-dark(var(--brand-leaf), var(--phyllotaxis-color-link));
 }
 
@@ -635,6 +644,20 @@ details[open] > .mobile-nav-panel {
 .article-diagram[data-mermaid-diagram] {
   max-width: 42rem;
   width: 100%;
+}
+
+/* Mermaid fixes light fills and dark strokes at render time. Keep them
+   together when the surrounding prose switches schemes. */
+[data-mermaid-rendered] {
+  color-scheme: light;
+  background: var(--brand-paper);
+  border-radius: 1rem;
+}
+
+/* The badge paints both link backgrounds and their corresponding text.
+   Only its unbacked percentage sits on the host canvas. */
+.carbonbadge > span {
+  color: var(--brand-ink);
 }
 
 .article-diagram-caption {
