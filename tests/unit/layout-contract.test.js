@@ -13,8 +13,11 @@ test("site shell keeps bounded width and shared responsive gutters", () => {
     root,
     /<Container\s+as="main"\s+maxWidth="wide"\s+gutter="page"\s+id="content"\s+tabIndex=\{-1\}/,
   )
-  assert.match(root, /max-w-6xl py-8 sm:px-6 lg:px-8/)
-  assert.match(navigation, /max-w-6xl items-center justify-between gap-4/)
+  assert.match(root, /max-w-6xl py-8 max-md:wrap-anywhere sm:px-6 lg:px-8/)
+  assert.match(
+    navigation,
+    /max-w-6xl flex-wrap items-center justify-between gap-4/,
+  )
   assert.match(navigation, /px-4 py-3[\s\S]*sm:px-6 lg:px-8/)
   assert.match(footer, /px-4 py-8[\s\S]*sm:px-6 lg:px-8/)
   assert.match(footer, /max-w-6xl flex-col items-center gap-4/)

@@ -150,7 +150,7 @@ export default function App() {
           gutter="page"
           id="content"
           tabIndex={-1}
-          className="body max-w-6xl py-8 sm:px-6 lg:px-8"
+          className="body max-w-6xl py-8 max-md:wrap-anywhere sm:px-6 lg:px-8"
         >
           <Outlet />
         </Container>

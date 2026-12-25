@@ -246,3 +246,56 @@ test("reduced-motion preference suppresses decorative movement", async ({
   await interactiveCard.hover()
   await expect(interactiveCard).toHaveCSS("transform", "none")
 })
+
+for (const path of [
+  "/research",
+  "/blog/ai-pipelines-need-control-boundaries",
+]) {
+  test(`enlarged text reflows at 320px on ${path}`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile-chromium")
+    await page.setViewportSize({ width: 320, height: 800 })
+    await page.goto(path)
+    await expect(
+      page.getByRole("main").getByRole("heading", { level: 1 }),
+    ).toBeVisible()
+    const toggle = page.locator("[data-mobile-navigation] > summary")
+    const menu = page.locator("#mobile-navigation")
+
+    await page.evaluate(() => {
+      document.documentElement.style.setProperty(
+        "font-size",
+        "200%",
+        "important",
+      )
+    })
+    for (const spacing of [false, true]) {
+      if (spacing) {
+        await page.evaluate(() => {
+          for (const element of document.querySelectorAll<HTMLElement>("*")) {
+            element.style.setProperty("line-height", "1.5", "important")
+            element.style.setProperty("letter-spacing", "0.12em", "important")
+            element.style.setProperty("word-spacing", "0.16em", "important")
+            if (element.tagName === "P") {
+              element.style.setProperty("margin-bottom", "2em", "important")
+            }
+          }
+        })
+      }
+      for (const open of [false, true]) {
+        if (open) await toggle.click()
+        await expect(menu).toBeVisible({ visible: open })
+        const overflow = await page.evaluate(() => {
+          const root = document.documentElement
+          return root.scrollWidth - root.clientWidth
+        })
+        expect(overflow, `spacing=${spacing}, menu open=${open}`).toBe(0)
+        const bounds = await (open ? menu : toggle).boundingBox()
+        expect(bounds?.x ?? -1).toBeGreaterThanOrEqual(0)
+        expect((bounds?.x ?? 0) + (bounds?.width ?? 0)).toBeLessThanOrEqual(320)
+      }
+      await toggle.click()
+    }
+  })
+}
