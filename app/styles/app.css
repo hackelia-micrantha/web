@@ -2,35 +2,184 @@
 @import "@micrantha/phyllotaxis/chroma.css" layer(components);
 @import "@micrantha/phyllotaxis/venation.css" layer(components);
 
+.scheme-picker {
+  display: none;
+  position: relative;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  flex: none;
+}
+
+@media (scripting: enabled) {
+  .scheme-picker {
+    display: grid;
+  }
+}
+
+.scheme-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.scheme-picker:has(select:focus-visible) {
+  width: auto;
+  max-width: 100%;
+}
+
+.scheme-picker:has(select:focus-visible) svg {
+  display: none;
+}
+
+.scheme-picker select:focus-visible {
+  position: static;
+  width: auto;
+  max-width: calc(100vw - 2rem);
+  background: var(--phyllotaxis-color-surface);
+  color: var(--phyllotaxis-color-text);
+  font-size: 1rem;
+  opacity: 1;
+}
+
+.scheme-picker:focus-within {
+  outline: 3px solid var(--phyllotaxis-color-focus);
+  outline-offset: 2px;
+}
+
+/* Capture the original Tailwind palette before mapping body utilities
+   to scheme-aware Chroma roles. Keep the existing brand in light mode. */
 :root {
-  /* Keep native controls on the site's existing light surface until #170. */
-  color-scheme: light;
-  --brand-ink: #1f2a2a;
+  --site-sky-50: var(--color-sky-50);
+  --site-rose-50: var(--color-rose-50);
+  --site-cyan-50: var(--color-cyan-50);
+  --site-violet-50: var(--color-violet-50);
+  --site-white: var(--color-white);
+  --site-slate-50: var(--color-slate-50);
+  --site-slate-100: var(--color-slate-100);
+  --site-slate-200: var(--color-slate-200);
+  --site-slate-300: var(--color-slate-300);
+  --site-slate-400: var(--color-slate-400);
+  --site-gray-200: var(--color-gray-200);
+  --site-emerald-50: var(--color-emerald-50);
+  --site-emerald-200: var(--color-emerald-200);
+  --site-emerald-800: var(--color-emerald-800);
+  --site-gray-600: var(--color-gray-600);
+  --site-gray-700: var(--color-gray-700);
+  --site-slate-600: var(--color-slate-600);
+  --site-slate-700: var(--color-slate-700);
+  --site-slate-900: var(--color-slate-900);
+  --site-slate-950: var(--color-slate-950);
+  --brand-ink: light-dark(#1f2a2a, var(--phyllotaxis-color-text));
   --brand-dark: #253334;
   --brand-leaf: #2f6b55;
   --brand-leaf-deep: #234c3e;
-  --brand-mist: #d3e4de;
+  --brand-mist: light-dark(#d3e4de, var(--phyllotaxis-color-selection));
   --brand-sky: #dbeaf7;
   --brand-sand: #f4efe3;
-  --brand-paper: #fcfbf7;
+  --brand-paper: light-dark(#fcfbf7, var(--phyllotaxis-color-canvas));
 }
 
 html {
   background:
     radial-gradient(
       circle at top left,
-      rgb(219 234 247 / 0.5),
+      light-dark(rgb(219 234 247 / 0.5), var(--phyllotaxis-color-surface)),
       transparent 30%
     ),
     radial-gradient(
       circle at top right,
-      rgb(211 228 222 / 0.4),
+      light-dark(rgb(211 228 222 / 0.4), var(--phyllotaxis-color-surface)),
       transparent 32%
     ),
     var(--brand-paper);
 }
 
 body {
+  --color-sky-50: light-dark(
+    var(--site-sky-50),
+    var(--phyllotaxis-color-surface)
+  );
+  --color-rose-50: light-dark(
+    var(--site-rose-50),
+    var(--phyllotaxis-color-surface)
+  );
+  --color-cyan-50: light-dark(
+    var(--site-cyan-50),
+    var(--phyllotaxis-color-surface)
+  );
+  --color-violet-50: light-dark(
+    var(--site-violet-50),
+    var(--phyllotaxis-color-surface)
+  );
+  --color-white: light-dark(
+    var(--site-white),
+    var(--phyllotaxis-color-surface)
+  );
+  --color-slate-50: light-dark(
+    var(--site-slate-50),
+    var(--phyllotaxis-color-surface)
+  );
+  --color-slate-100: light-dark(
+    var(--site-slate-100),
+    var(--phyllotaxis-color-border)
+  );
+  --color-slate-200: light-dark(
+    var(--site-slate-200),
+    var(--phyllotaxis-color-border)
+  );
+  --color-slate-300: light-dark(
+    var(--site-slate-300),
+    var(--phyllotaxis-color-border)
+  );
+  --color-slate-400: light-dark(
+    var(--site-slate-400),
+    var(--phyllotaxis-color-border)
+  );
+  --color-gray-200: light-dark(
+    var(--site-gray-200),
+    var(--phyllotaxis-color-border)
+  );
+  --color-emerald-50: light-dark(
+    var(--site-emerald-50),
+    var(--phyllotaxis-color-surface)
+  );
+  --color-emerald-200: light-dark(
+    var(--site-emerald-200),
+    var(--phyllotaxis-color-border)
+  );
+  --color-emerald-800: light-dark(
+    var(--site-emerald-800),
+    var(--phyllotaxis-color-link)
+  );
+  --color-gray-600: light-dark(
+    var(--site-gray-600),
+    var(--phyllotaxis-color-text-muted)
+  );
+  --color-gray-700: light-dark(
+    var(--site-gray-700),
+    var(--phyllotaxis-color-text)
+  );
+  --color-slate-600: light-dark(
+    var(--site-slate-600),
+    var(--phyllotaxis-color-text-muted)
+  );
+  --color-slate-700: light-dark(
+    var(--site-slate-700),
+    var(--phyllotaxis-color-text)
+  );
+  --color-slate-900: light-dark(
+    var(--site-slate-900),
+    var(--phyllotaxis-color-text)
+  );
+  --color-slate-950: light-dark(
+    var(--site-slate-950),
+    var(--phyllotaxis-color-text)
+  );
   color: var(--brand-ink);
   font-feature-settings:
     "liga" 1,
@@ -65,13 +214,13 @@ body {
 
 ::selection {
   background: var(--brand-mist);
-  color: var(--brand-dark);
+  color: light-dark(var(--brand-dark), var(--phyllotaxis-color-selection-text));
 }
 
 .skip-link {
-  background: #ffffff;
+  background: var(--phyllotaxis-color-canvas);
   border: 2px solid var(--brand-dark);
-  color: var(--brand-dark);
+  color: light-dark(var(--brand-dark), var(--phyllotaxis-color-text));
   left: 1rem;
   padding: 0.5rem 0.75rem;
   position: absolute;
@@ -83,19 +232,20 @@ body {
   top: 1rem;
 }
 
-a:not(.button) {
-  color: var(--brand-dark);
+a:not(.button):where(:not(.carbonbadge a)) {
+  color: light-dark(var(--brand-dark), var(--phyllotaxis-color-text));
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.14em;
 }
-a:not(.button):hover {
-  color: var(--brand-leaf);
+a:not(.button):where(:not(.carbonbadge a)):hover {
+  color: light-dark(var(--brand-leaf), var(--phyllotaxis-color-link));
 }
 
 .button {
   align-items: center;
   background: linear-gradient(135deg, var(--brand-dark), var(--brand-leaf));
-  border: 1px solid rgb(37 51 52 / 0.18);
+  border: 1px solid
+    light-dark(rgb(37 51 52 / 0.18), var(--phyllotaxis-color-border));
   border-radius: 9999px;
   box-shadow: 0 10px 30px rgb(37 51 52 / 0.14);
   color: #ffffff;
@@ -120,20 +270,29 @@ a:not(.button):hover {
   box-shadow: 0 14px 34px rgb(37 51 52 / 0.18);
 }
 .button-outline {
-  background: rgb(255 255 255 / 0.72);
-  border: 1px solid rgb(37 51 52 / 0.16);
+  background: light-dark(
+    rgb(255 255 255 / 0.72),
+    var(--phyllotaxis-color-surface)
+  );
+  border: 1px solid
+    light-dark(rgb(37 51 52 / 0.16), var(--phyllotaxis-color-border));
   box-shadow: none;
-  color: var(--brand-dark);
+  color: light-dark(var(--brand-dark), var(--phyllotaxis-color-text));
 }
 .button-outline:hover {
-  background: rgb(211 228 222 / 0.9);
-  color: var(--brand-dark);
+  background: light-dark(
+    rgb(211 228 222 / 0.9),
+    var(--phyllotaxis-color-surface)
+  );
+  color: light-dark(var(--brand-dark), var(--phyllotaxis-color-text));
 }
 
+select:focus-visible,
+summary:focus-visible,
 button:focus-visible,
 a:focus-visible,
 .button:focus-visible {
-  outline: 3px solid var(--brand-leaf);
+  outline: 3px solid var(--phyllotaxis-color-focus);
   outline-offset: 3px;
 }
 
@@ -160,12 +319,21 @@ details[open] > .mobile-nav-panel {
   transform: translateY(0);
 }
 
+.home-hero {
+  background: linear-gradient(
+    135deg,
+    light-dark(rgb(250 248 242 / 0.96), var(--phyllotaxis-color-surface)),
+    light-dark(rgb(236 243 238 / 0.94), var(--phyllotaxis-color-surface)) 52%,
+    light-dark(rgb(226 235 244 / 0.94), var(--phyllotaxis-color-canvas))
+  );
+}
+
 .bg-card-yellow {
-  background: #fffaf0;
+  background: light-dark(#fffaf0, var(--phyllotaxis-color-surface));
 }
 
 .bg-card-lime {
-  background: #f2f8e7;
+  background: light-dark(#f2f8e7, var(--phyllotaxis-color-surface));
 }
 
 .page-title {
@@ -173,7 +341,7 @@ details[open] > .mobile-nav-panel {
 }
 
 .page-title h1 {
-  color: rgb(15 23 42);
+  color: light-dark(rgb(15 23 42), var(--phyllotaxis-color-text));
   font-size: clamp(2.35rem, 5vw, 4rem);
   font-weight: 650;
   letter-spacing: -0.04em;
@@ -182,7 +350,7 @@ details[open] > .mobile-nav-panel {
 }
 
 .page-title p {
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), var(--phyllotaxis-color-text-muted));
   font-size: clamp(1.05rem, 1.5vw, 1.2rem);
   line-height: 1.75;
   max-width: 42rem;
@@ -190,21 +358,21 @@ details[open] > .mobile-nav-panel {
 }
 
 .page-copy {
-  color: rgb(51 65 85);
+  color: light-dark(rgb(51 65 85), var(--phyllotaxis-color-text));
   font-size: 1.02rem;
   line-height: 1.8;
   text-wrap: pretty;
 }
 
 .page-copy-sm {
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), var(--phyllotaxis-color-text-muted));
   font-size: 0.95rem;
   line-height: 1.7;
   text-wrap: pretty;
 }
 
 .meta-kicker {
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), var(--phyllotaxis-color-text-muted));
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -214,10 +382,11 @@ details[open] > .mobile-nav-panel {
 .editorial-panel {
   background: linear-gradient(
     180deg,
-    rgb(255 255 255 / 0.88),
-    rgb(248 250 252 / 0.88)
+    light-dark(rgb(255 255 255 / 0.88), var(--phyllotaxis-color-surface)),
+    light-dark(rgb(248 250 252 / 0.88), var(--phyllotaxis-color-surface))
   );
-  border: 1px solid rgb(226 232 240);
+  border: 1px solid
+    light-dark(rgb(226 232 240), var(--phyllotaxis-color-border));
   border-radius: 1.75rem;
   box-shadow: 0 18px 36px rgb(31 42 42 / 0.08);
 }
@@ -227,7 +396,7 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-prose {
-  color: rgb(51 65 85);
+  color: light-dark(rgb(51 65 85), var(--phyllotaxis-color-text));
   max-width: 46rem;
 }
 
@@ -268,8 +437,9 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-prose h3 {
-  color: rgb(30 41 59);
-  border-left: 3px solid rgb(211 228 222);
+  color: light-dark(rgb(30 41 59), var(--phyllotaxis-color-text));
+  border-left: 3px solid
+    light-dark(rgb(211 228 222), var(--phyllotaxis-color-surface));
   font-size: clamp(1.24rem, 1.55vw, 1.45rem);
   font-weight: 620;
   letter-spacing: -0.01em;
@@ -286,7 +456,7 @@ details[open] > .mobile-nav-panel {
 
 .article-prose p,
 .article-prose li {
-  color: rgb(51 65 85);
+  color: light-dark(rgb(51 65 85), var(--phyllotaxis-color-text));
   font-size: clamp(1.02rem, 1.2vw, 1.08rem);
   line-height: 1.92;
   text-wrap: pretty;
@@ -316,24 +486,34 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-prose li::marker {
-  color: rgb(47 107 85);
+  color: light-dark(rgb(47 107 85), var(--phyllotaxis-color-link));
 }
 
 .article-prose a {
-  color: rgb(35 76 62);
+  color: light-dark(rgb(35 76 62), var(--phyllotaxis-color-link));
   font-weight: 500;
   text-decoration-thickness: 0.08em;
-  text-decoration-color: rgb(47 107 85 / 0.45);
+  text-decoration-color: light-dark(
+    rgb(47 107 85 / 0.45),
+    var(--phyllotaxis-color-link)
+  );
 }
 
 .article-prose a:hover {
-  color: rgb(24 58 48);
-  text-decoration-color: rgb(35 76 62 / 0.7);
+  color: light-dark(rgb(24 58 48), var(--phyllotaxis-color-link));
+  text-decoration-color: light-dark(
+    rgb(35 76 62 / 0.7),
+    var(--phyllotaxis-color-link)
+  );
 }
 
 .article-prose code {
-  background: rgb(244 239 227 / 0.55);
-  border: 1px solid rgb(226 232 240);
+  background: light-dark(
+    rgb(244 239 227 / 0.55),
+    var(--phyllotaxis-color-surface)
+  );
+  border: 1px solid
+    light-dark(rgb(226 232 240), var(--phyllotaxis-color-border));
   border-radius: 0.4rem;
   color: var(--brand-ink);
   font-size: 0.92em;
@@ -341,11 +521,18 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-prose pre {
-  background: linear-gradient(180deg, rgb(248 250 252), rgb(241 245 249));
-  border: 1px solid rgb(203 213 225);
-  border-left: 3px solid rgb(47 107 85 / 0.55);
+  background: linear-gradient(
+    180deg,
+    light-dark(rgb(248 250 252), var(--phyllotaxis-color-surface)),
+    light-dark(rgb(241 245 249), var(--phyllotaxis-color-surface))
+  );
+  border: 1px solid
+    light-dark(rgb(203 213 225), var(--phyllotaxis-color-border));
+  border-left: 3px solid
+    light-dark(rgb(47 107 85 / 0.55), var(--phyllotaxis-color-border));
   border-radius: 0.9rem;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  box-shadow: inset 0 1px 0
+    light-dark(rgb(255 255 255 / 0.65), var(--phyllotaxis-color-surface));
   color: var(--brand-ink);
   margin-top: 1.25rem;
   overflow-x: auto;
@@ -383,7 +570,7 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-prose .article-table-scroll-hint {
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), var(--phyllotaxis-color-text-muted));
   display: none;
   font-size: 0.8rem;
   line-height: 1.4;
@@ -392,28 +579,40 @@ details[open] > .mobile-nav-panel {
 
 .article-prose th,
 .article-prose td {
-  border: 1px solid rgb(203 213 225);
+  border: 1px solid
+    light-dark(rgb(203 213 225), var(--phyllotaxis-color-border));
   padding: 0.9rem 0.95rem;
   text-align: left;
   vertical-align: top;
 }
 
 .article-prose th {
-  background: rgb(211 228 222 / 0.35);
+  background: light-dark(
+    rgb(211 228 222 / 0.35),
+    var(--phyllotaxis-color-surface)
+  );
   color: var(--brand-ink);
   font-size: 0.92rem;
   font-weight: 650;
 }
 
 .article-prose tbody tr:nth-child(even) {
-  background: rgb(248 250 252 / 0.6);
+  background: light-dark(
+    rgb(248 250 252 / 0.6),
+    var(--phyllotaxis-color-surface)
+  );
 }
 
 .article-callout {
   background:
-    linear-gradient(135deg, rgb(240 249 244), rgb(248 250 252)),
-    rgb(255 255 255 / 0.8);
-  border: 1px solid rgb(167 243 208 / 0.9);
+    linear-gradient(
+      135deg,
+      light-dark(rgb(240 249 244), var(--phyllotaxis-color-surface)),
+      light-dark(rgb(248 250 252), var(--phyllotaxis-color-surface))
+    ),
+    light-dark(rgb(255 255 255 / 0.8), var(--phyllotaxis-color-surface));
+  border: 1px solid
+    light-dark(rgb(167 243 208 / 0.9), var(--phyllotaxis-color-border));
   border-radius: 1.15rem;
   box-shadow: 0 14px 28px rgb(31 42 42 / 0.05);
   margin-top: 1.5rem;
@@ -421,7 +620,7 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-callout p {
-  color: rgb(30 41 59);
+  color: light-dark(rgb(30 41 59), var(--phyllotaxis-color-text));
   font-size: clamp(1.04rem, 1.3vw, 1.1rem);
   line-height: 1.82;
 }
@@ -429,10 +628,11 @@ details[open] > .mobile-nav-panel {
 .article-diagram {
   background: linear-gradient(
     180deg,
-    rgb(255 255 255 / 0.9),
-    rgb(248 250 252 / 0.9)
+    light-dark(rgb(255 255 255 / 0.9), var(--phyllotaxis-color-surface)),
+    light-dark(rgb(248 250 252 / 0.9), var(--phyllotaxis-color-surface))
   );
-  border: 1px solid rgb(203 213 225);
+  border: 1px solid
+    light-dark(rgb(203 213 225), var(--phyllotaxis-color-border));
   border-radius: 1.35rem;
   box-shadow: 0 18px 32px rgb(31 42 42 / 0.05);
   margin-inline: auto;
@@ -444,6 +644,20 @@ details[open] > .mobile-nav-panel {
 .article-diagram[data-mermaid-diagram] {
   max-width: 42rem;
   width: 100%;
+}
+
+/* Mermaid fixes light fills and dark strokes at render time. Keep them
+   together when the surrounding prose switches schemes. */
+[data-mermaid-rendered] {
+  color-scheme: light;
+  background: var(--brand-paper);
+  border-radius: 1rem;
+}
+
+/* The badge paints both link backgrounds and their corresponding text.
+   Only its unbacked percentage sits on the host canvas. */
+.carbonbadge > span {
+  color: var(--brand-ink);
 }
 
 .article-diagram-caption {
@@ -465,7 +679,7 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-diagram-note {
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), var(--phyllotaxis-color-text-muted));
   font-family:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -489,17 +703,17 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-meta-link {
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), var(--phyllotaxis-color-text-muted));
   font-weight: 500;
   text-decoration: none;
 }
 
 .article-meta-link:hover {
-  color: rgb(15 23 42);
+  color: light-dark(rgb(15 23 42), var(--phyllotaxis-color-text));
 }
 
 .article-meta-row {
-  color: rgb(71 85 105);
+  color: light-dark(rgb(71 85 105), var(--phyllotaxis-color-text-muted));
   font-family:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
@@ -508,7 +722,7 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-lead {
-  color: rgb(51 65 85);
+  color: light-dark(rgb(51 65 85), var(--phyllotaxis-color-text));
   font-size: clamp(1.1rem, 1.45vw, 1.28rem);
   line-height: 1.85;
   max-width: 44rem;
@@ -516,8 +730,12 @@ details[open] > .mobile-nav-panel {
 }
 
 .article-secondary-panel {
-  background: rgb(255 255 255 / 0.8);
-  border: 1px solid rgb(226 232 240);
+  background: light-dark(
+    rgb(255 255 255 / 0.8),
+    var(--phyllotaxis-color-surface)
+  );
+  border: 1px solid
+    light-dark(rgb(226 232 240), var(--phyllotaxis-color-border));
   border-radius: 1.5rem;
   box-shadow: 0 18px 36px rgb(31 42 42 / 0.06);
 }

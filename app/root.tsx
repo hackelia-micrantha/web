@@ -126,10 +126,20 @@ export default function App() {
   ]
 
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-phyllotaxis-scheme={
+        typeof document === "undefined"
+          ? undefined
+          : document.documentElement.dataset.phyllotaxisScheme
+      }
+    >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
+        {state?.nonce ? (
+          <script nonce={state.nonce} src="/color-scheme.js" />
+        ) : null}
         <Links />
         <script
           nonce={state?.nonce}
@@ -186,10 +196,20 @@ export function ErrorBoundary() {
           : "The request could not be completed."
 
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-phyllotaxis-scheme={
+        typeof document === "undefined"
+          ? undefined
+          : document.documentElement.dataset.phyllotaxisScheme
+      }
+    >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{`${status} ${title} | Micrantha Software`}</title>
+        {state?.nonce ? (
+          <script nonce={state.nonce} src="/color-scheme.js" />
+        ) : null}
         <Links />
         {state?.nonce ? (
           <script

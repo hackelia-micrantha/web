@@ -13,7 +13,7 @@ const reuseWebBuild =
 
 export default defineConfig({
   testDir: "./e2e",
-  testMatch: "hydration.spec.ts",
+  testMatch: ["hydration.spec.ts", "color-scheme.spec.ts"],
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,

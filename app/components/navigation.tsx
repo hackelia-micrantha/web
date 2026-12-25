@@ -81,7 +81,7 @@ export const Navigation = () => {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 text-sm md:flex">
+        <div className="ml-auto hidden max-w-full flex-wrap items-center justify-end gap-1 text-sm md:flex">
           {navSections.map((section) => {
             if ("links" in section) {
               const active = section.links.some((link) => isActive(link.to))
@@ -151,6 +151,38 @@ export const Navigation = () => {
           </ExternalLink>
         </div>
 
+        <label className="scheme-picker ml-auto md:ml-0" title="Color scheme">
+          <svg
+            aria-hidden="true"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              fillRule="evenodd"
+              d="M12 2a10 10 0 0 0 0 20 5 5 0 0 0 0-10 5 5 0 0 1 0-10M12 15.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3"
+            />
+            <circle cx="12" cy="7" r="1.5" />
+          </svg>
+          <select
+            id="color-scheme"
+            aria-label="Color scheme"
+            defaultValue="system"
+          >
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
         <details
           data-mobile-navigation
           className="group relative ml-auto wrap-anywhere md:hidden"
