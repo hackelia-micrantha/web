@@ -1,9 +1,9 @@
 # Visual regression workflow
 
 Visual regression checks are intentionally separate from required functional browser
-coverage. The dedicated CI job runs only after Quality and End-to-end succeed so stale
-or intentionally changing screenshots do not consume runner capacity ahead of required
-correctness checks.
+coverage. The advisory CI job runs on pushes to `main` only, after Quality and
+End-to-end succeed. Pull requests retain required functional browser coverage;
+run the pinned visual suite below when a change requires pre-merge visual review.
 
 ## Deterministic inputs
 

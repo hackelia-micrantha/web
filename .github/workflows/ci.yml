@@ -203,7 +203,7 @@ jobs:
     needs:
       - quality
       - end-to-end
-    if: ${{ always() && needs.quality.result == 'success' && needs.end-to-end.result == 'success' }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && always() && needs.quality.result == 'success' && needs.end-to-end.result == 'success' }}
     runs-on: runner-web
     timeout-minutes: 30
     env:
